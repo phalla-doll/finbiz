@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: 'Satoshi', sans-serif;
+  --color-primary: #a3e635;
+  --color-primary-hover: #84cc16;
+  --color-bg-base: #050505;
+  --color-bg-card: #111111;
+  --color-border-card: #262626;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-base text-white font-sans antialiased;
+  }
+}
