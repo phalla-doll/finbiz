@@ -48,17 +48,17 @@ export default function Footer() {
           <h4 className="font-semibold">Company</h4>
           <ul className="flex flex-col gap-4 text-sm text-white/50">
             <li>
-              <Link href="#" className="hover:text-white transition-colors">
+              <Link href="#" className="hover:text-white hover:underline hover:underline-offset-4 transition-all">
                 Service
               </Link>
             </li>
             <li>
-              <Link href="#" className="hover:text-white transition-colors">
+              <Link href="#" className="hover:text-white hover:underline hover:underline-offset-4 transition-all">
                 Resources
               </Link>
             </li>
             <li>
-              <Link href="#" className="hover:text-white transition-colors">
+              <Link href="#" className="hover:text-white hover:underline hover:underline-offset-4 transition-all">
                 About us
               </Link>
             </li>
@@ -69,17 +69,17 @@ export default function Footer() {
           <h4 className="font-semibold">Help</h4>
           <ul className="flex flex-col gap-4 text-sm text-white/50">
             <li>
-              <Link href="#" className="hover:text-white transition-colors">
+              <Link href="#" className="hover:text-white hover:underline hover:underline-offset-4 transition-all">
                 Customer Support
               </Link>
             </li>
             <li>
-              <Link href="#" className="hover:text-white transition-colors">
+              <Link href="#" className="hover:text-white hover:underline hover:underline-offset-4 transition-all">
                 Terms & Conditions
               </Link>
             </li>
             <li>
-              <Link href="#" className="hover:text-white transition-colors">
+              <Link href="#" className="hover:text-white hover:underline hover:underline-offset-4 transition-all">
                 Privacy Policy
               </Link>
             </li>
