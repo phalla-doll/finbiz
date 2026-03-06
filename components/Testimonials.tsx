@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import Image from "next/image";
 
@@ -22,11 +23,47 @@ const testimonials = [
     rating: 5,
     avatar: "https://picsum.photos/seed/angel/100/100",
   },
+  {
+    text: "This platform has completely transformed how we handle our finances. The automation features are a lifesaver.",
+    name: "Sarah Jenkins",
+    rating: 5,
+    avatar: "https://picsum.photos/seed/sarah/100/100",
+  },
+  {
+    text: "Incredible customer support and a very intuitive interface. I was able to set up my team in minutes.",
+    name: "Marcus Chen",
+    rating: 4,
+    avatar: "https://picsum.photos/seed/marcus/100/100",
+  },
+  {
+    text: "The real-time analytics give us insights we never had before. Highly recommend to any growing business.",
+    name: "Elena Rodriguez",
+    rating: 5,
+    avatar: "https://picsum.photos/seed/elena/100/100",
+  },
 ];
 
 export default function Testimonials() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const next = () => {
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prev = () => {
+    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  };
+
+  // Calculate visible testimonials (show 3 on desktop, 1 on mobile)
+  // For simplicity in a responsive grid, we'll just rotate the array
+  const visibleTestimonials = [
+    testimonials[currentIndex],
+    testimonials[(currentIndex + 1) % testimonials.length],
+    testimonials[(currentIndex + 2) % testimonials.length],
+  ];
+
   return (
-    <section className="px-6 py-24 max-w-7xl mx-auto w-full flex flex-col items-center">
+    <section className="px-6 py-24 max-w-7xl mx-auto w-full flex flex-col items-center overflow-hidden">
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-6">
         Testimonials
       </div>
@@ -43,10 +80,10 @@ export default function Testimonials() {
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mb-12">
-        {testimonials.map((t, i) => (
+        {visibleTestimonials.map((t, i) => (
           <div
-            key={i}
-            className="bg-bg-card border border-border-card rounded-3xl p-8 flex flex-col justify-between h-[280px]"
+            key={`${currentIndex}-${i}`}
+            className="bg-bg-card border border-border-card rounded-3xl p-8 flex flex-col justify-between h-[280px] animate-in fade-in slide-in-from-right-8 duration-500"
           >
             <p className="text-lg text-white/90 leading-relaxed mb-8">
               &quot;{t.text}&quot;
@@ -84,10 +121,16 @@ export default function Testimonials() {
       </div>
 
       <div className="flex items-center gap-4">
-        <button className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+        <button 
+          onClick={prev}
+          className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
+        >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <button className="w-12 h-12 rounded-full bg-primary text-black flex items-center justify-center hover:bg-primary-hover transition-colors">
+        <button 
+          onClick={next}
+          className="w-12 h-12 rounded-full bg-primary text-black flex items-center justify-center hover:bg-primary-hover transition-colors"
+        >
           <ArrowRight className="w-5 h-5" />
         </button>
       </div>
