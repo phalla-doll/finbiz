@@ -71,8 +71,12 @@ export default function Pricing() {
             className={`relative bg-bg-card border ${plan.popular ? "border-primary/50" : "border-border-card"} rounded-3xl p-8 flex flex-col`}
           >
             {plan.popular && (
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary/20 border border-primary/30 text-primary text-xs font-semibold rounded-full">
-                ✨ Popular
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-bg-card border border-primary/50 text-primary text-xs font-semibold rounded-full shadow-[0_0_15px_rgba(163,230,53,0.2)] flex items-center gap-1.5">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                </span>
+                Popular
               </div>
             )}
             <h3 className="text-2xl font-bold mb-4 text-center">{plan.name}</h3>
